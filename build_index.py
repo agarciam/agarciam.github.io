@@ -191,7 +191,7 @@ def render(cards, overrides):
     for i, cat in visible_categories:
         group = sorted([c for c in cards if c['category'] == cat], key=lambda c: (not c.get('featured', False), c['title'].lower()))
         entries = []
-        for c in group:
+        for position, c in enumerate(group):
             action = []
             def link(url, label):
                 return f'<a href="{esc(url)}">{esc(label)}</a>'
@@ -209,7 +209,8 @@ def render(cards, overrides):
             for doc in c.get('documents', []):
                 action.append(link(doc['url'], doc['title']))
             status = ' · '.join([c['resource_type']] + (['Fork'] if c.get('fork') else []) + (['Archived'] if c.get('archived') else []))
-            entries.append(f'<article class="card" data-search="{esc(c["title"] + " " + c["description"] + " " + cat + " " + " ".join(c.get("repositories", [])))}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="{paths[i]}"/></svg><div><p class="type">{esc(status)}</p><h3>{esc(c["title"])}</h3><p>{esc(c["description"])}</p><div class="links">{" ".join(action)}</div></div></article>')
+            card_class = "card span-row" if len(group) % 2 and position == len(group) - 1 else "card"
+            entries.append(f'<article class="{card_class}" data-search="{esc(c["title"] + " " + c["description"] + " " + cat + " " + " ".join(c.get("repositories", [])))}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="{paths[i]}"/></svg><div><p class="type">{esc(status)}</p><h3>{esc(c["title"])}</h3><p>{esc(c["description"])}</p><div class="links">{" ".join(action)}</div></div></article>')
         introduction = '<p>Repositories containing source data and supporting documentation for published research.</p>' if cat == 'Source Data & Datasets' else ''
         sections.append(f'<section id="area-{i}" aria-labelledby="heading-{i}"><h2 id="heading-{i}">{esc(cat)} <span>({len(group)})</span></h2>{introduction}<div class="grid">{"".join(entries)}</div></section>')
     return f'''<!doctype html>

@@ -10,7 +10,10 @@ search.addEventListener('input', () => {
     if (!card.hidden) count++;
   });
   document.querySelectorAll('main section').forEach(section => {
-    section.hidden = ![...section.querySelectorAll('.card')].some(card => !card.hidden);
+    const visible = [...section.querySelectorAll('.card')].filter(card => !card.hidden);
+    section.hidden = visible.length === 0;
+    section.querySelectorAll('.card').forEach(card => card.classList.remove('span-row'));
+    if (visible.length % 2) visible[visible.length - 1].classList.add('span-row');
   });
   document.querySelector('#result-count').textContent = `${count} projects and resources`;
   document.querySelector('#empty').hidden = count !== 0;

@@ -60,3 +60,5 @@ The initial generated index was also submitted to the W3C Nu HTML validator: `ht
 ```sh
 curl -Ls 'https://validator.w3.org/nu/?out=json' -H 'Content-Type: text/html; charset=utf-8' --data-binary @index.html -o html_validation.json
 ```
+
+Layout uses two columns on desktop and one on mobile. The last card in an odd-sized category fills the row; search recalculates this layout for the visible results.

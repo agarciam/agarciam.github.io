@@ -9,7 +9,7 @@
   "internal_links": "passed",
   "sitemap_xml": "passed",
   "api_failure_preserves_index": "passed",
-  "browser": "PASS: desktop two columns; mobile one column, no overflow; matching and empty search",
+  "browser": "PASS: desktop two columns; mobile one column, no overflow; filled odd rows before and after search; matching and empty search",
   "html_check": "Python HTMLParser and Chrome DOM parsing; not a W3C conformance certification",
   "w3c_html_validation": {
     "version": "26.12.5",

@@ -71,8 +71,12 @@ def run():
         frame.onload=()=>{try{const w=frame.contentWindow,d=w.document;const assert=(x,m)=>{if(!x)throw Error(m)};
         assert(d.querySelectorAll('.card').length===EXPECTED,'card count');
         assert(w.getComputedStyle(d.querySelector('.grid')).gridTemplateColumns.split(' ').length===2,'desktop columns');
+        const checkFilledRows=()=>d.querySelectorAll('main section:not([hidden]) .grid').forEach(grid=>{const visible=[...grid.querySelectorAll('.card')].filter(c=>!c.hidden);if(visible.length%2){assert(Math.abs(visible.at(-1).getBoundingClientRect().width-grid.getBoundingClientRect().width)<2,'unfilled final row')}});
+        checkFilledRows();
         const input=d.querySelector('#search'); input.value='LSTM';input.dispatchEvent(new w.Event('input'));
         assert([...d.querySelectorAll('.card')].filter(c=>!c.hidden).length===1,'search matching');
+        checkFilledRows();
+        input.value='Python';input.dispatchEvent(new w.Event('input'));checkFilledRows();
         input.value='zzzznomatch';input.dispatchEvent(new w.Event('input'));assert(!d.querySelector('#empty').hidden,'empty search');
         input.value='';input.dispatchEvent(new w.Event('input'));frame.style.width='390px';
         setTimeout(()=>{try{assert(w.getComputedStyle(d.querySelector('.grid')).gridTemplateColumns.split(' ').length===1,'mobile columns');assert(d.documentElement.scrollWidth<=w.innerWidth,'mobile overflow');result.textContent='PASS: desktop, mobile, search, empty state'}catch(e){result.textContent='FAIL: '+e.message}},100);
@@ -82,7 +86,7 @@ def run():
             cmd = [chrome, '--headless', '--no-sandbox', '--disable-gpu', '--allow-file-access-from-files', '--virtual-time-budget=5000', '--dump-dom', path.as_uri()]
             result = subprocess.run(cmd, capture_output=True, text=True, timeout=40)
             assert '<pre id="result">PASS:' in result.stdout, result.stdout[-2500:]
-            browser_result = 'PASS: desktop two columns; mobile one column, no overflow; matching and empty search'
+            browser_result = 'PASS: desktop two columns; mobile one column, no overflow; filled odd rows before and after search; matching and empty search'
     result = {'pagination':'passed: 101 repositories across two pages; incomplete discovery rejected', 'repository_coverage':f'{len(names)}/{report["eligible_repositories"]}; no duplicate repositories', 'fork_exclusion':'passed: no fork cards or website checks; overrides cannot include forks', 'manual_exclusions':'passed: excluded repositories have no cards or website checks', 'source_data_section':'passed: data-only repository classified once; code projects retain research categories', 'documents':f'{len(docs)}; filenames and encoding valid', 'original_documents_and_images':'unchanged against HEAD', 'internal_links':'passed', 'sitemap_xml':'passed', 'api_failure_preserves_index':'passed', 'browser':browser_result, 'html_check':'Python HTMLParser and Chrome DOM parsing; not a W3C conformance certification', 'w3c_html_validation':json.loads((ROOT / 'html_validation.json').read_text()), 'missing_document_dependencies':{d['path']:d['missing_dependencies'] for d in docs if d['missing_dependencies']}}
     (ROOT / 'validation_report.json').write_text(json.dumps(result, indent=2)+'\n')
     print(json.dumps(result, indent=2))
