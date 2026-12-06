@@ -1,0 +1,114 @@
+{
+  "identity": {
+    "links": {
+      "GitHub": "https://github.com/agarciam",
+      "LinkedIn": "https://www.linkedin.com/in/andres-garcia-medina-226a8471/",
+      "Academic website": "https://sites.google.com/view/andresgm/home",
+      "ORCID": "https://orcid.org/0000-0002-2198-880X"
+    },
+    "evidence": {
+      "ORCID": "https://api.crossref.org/works/10.1007/s10614-023-10373-8",
+      "LinkedIn": "https://sites.google.com/view/andresgm/home",
+      "Academic website": "https://api.github.com/users/agarciam"
+    }
+  },
+  "repositories": {
+    "coursegrid-studio": {
+      "title": "CourseGrid Studio",
+      "description": "Joint instructor assignment and weekly course timetabling using OR-Tools CP-SAT, with desktop and CLI interfaces, Excel and CSV inputs, and audited exports.",
+      "category": "Scientific Software & Optimization",
+      "resource_type": "Scientific software",
+      "featured": true,
+      "documentation_url": "https://github.com/agarciam/coursegrid-studio/blob/main/user-guide/CourseGrid_Studio_User_Guide.pdf",
+      "download_url": "https://github.com/agarciam/coursegrid-studio/tree/main/distribution"
+    },
+    "lstmgarch_project": {
+      "title": "LSTM–GARCH Hybrid Model",
+      "description": "Research code for forecasting cryptocurrency portfolio volatility with GARCH, LSTM and hybrid models.",
+      "category": "Financial Markets & Business Analytics",
+      "resource_type": "Research project",
+      "featured": true,
+      "publication_url": "https://doi.org/10.1007/s10614-023-10373-8"
+    },
+    "RMT_statistical_tests": {
+      "title": "Random Matrix Theory Statistical Tests",
+      "description": "Source code accompanying Market Beta is not dead: An approach from Random Matrix Theory.",
+      "category": "Econophysics & Statistical Research",
+      "resource_type": "Research project",
+      "featured": true,
+      "publication_url": "https://doi.org/10.1016/j.frl.2023.103816"
+    },
+    "High-dimensional-covariance-matrix-estimators-on-simulated-portfolios_empirical_data": {
+      "title": "High-dimensional Covariance Estimation",
+      "description": "S&P 500 daily-return source data accompanying High-dimensional covariance matrix estimators on simulated portfolios with complex structures (Physical Review E 111, 024316, 2025). This repository provides the CSV dataset and citation information.",
+      "category": "Source Data & Datasets",
+      "resource_type": "Source dataset",
+      "featured": true,
+      "dataset_url": "https://github.com/agarciam/High-dimensional-covariance-matrix-estimators-on-simulated-portfolios_empirical_data/blob/main/daily_returns_SP500.csv"
+    },
+    "sustainability-pca": {
+      "title": "Socioeconomic Capacity and Water Services",
+      "description": "High-dimensional principal component analysis of socioeconomic capacity and water-service performance across Mexican states, with data, figures and regression summaries.",
+      "category": "Computational Science & Data Analysis",
+      "resource_type": "Research project",
+      "featured": true,
+      "dataset_url": "https://github.com/agarciam/sustainability-pca/tree/main/data"
+    },
+    "curso-capacitacion-docente": {
+      "title": "Statistical and Computational Tools — Faculty Training Course",
+      "description": "Herramientas Estadísticas y Computacionales para el Análisis de Datos en Investigación Bioquímica. Faculty training resources covering Python, Colab, data cleaning, descriptive statistics and a mixed-model case study.",
+      "category": "Teaching & Educational Resources",
+      "resource_type": "Educational website",
+      "website": "https://agarciam.github.io/curso-capacitacion-docente/",
+      "featured": true
+    },
+    "agarciam": {
+      "title": "GitHub Profile",
+      "description": "Public source repository for the agarciam GitHub profile.",
+      "category": "Other Public Repositories",
+      "resource_type": "Profile infrastructure"
+    },
+    "agarciam.github.io": {
+      "title": "Academic Portfolio Source",
+      "description": "Source repository for this academic portfolio and its standalone HTML research and teaching resources.",
+      "category": "Other Public Repositories",
+      "resource_type": "Portfolio infrastructure"
+    }
+  },
+  "documents": {
+    "Case Study_ CAPM.html": {
+      "title": "Case Study: CAPM",
+      "description": "Notebook-style case study on the Capital Asset Pricing Model.",
+      "category": "Financial Markets & Business Analytics"
+    },
+    "Introduction to Python and Data Analytics Tools.html": {
+      "title": "Introduction to Python and Data Analytics Tools",
+      "description": "Educational document introducing Python and tools for data analytics."
+    },
+    "Modelo de la distribución de la riqueza .html": {
+      "title": "Modelo de la distribución de la riqueza",
+      "description": "Spanish-language computational resource on wealth distribution models.",
+      "category": "Econophysics & Statistical Research"
+    },
+    "Planeacion_Territorial_PCA.html": {
+      "title": "Planeación Territorial: PCA",
+      "description": "Spanish-language resource applying principal component analysis to territorial planning.",
+      "category": "Computational Science & Data Analysis"
+    },
+    "Python_Analytics_for_Business_Intelligence.html": {
+      "title": "Python Analytics for Business Intelligence",
+      "description": "Educational resource on Python analytics for business intelligence.",
+      "category": "Financial Markets & Business Analytics"
+    },
+    "Yakovenko2000.html": {
+      "title": "Yakovenko (2000): Wealth Distribution",
+      "description": "Spanish-language workshop implementing the Dragulescu–Yakovenko (2000) statistical mechanics of money model through agent-based exchange simulations.",
+      "category": "Econophysics & Statistical Research"
+    }
+  },
+  "exclude_html": [],
+  "exclude_repositories": [
+    "gettingStartedTensorflow",
+    "agarciam"
+  ]
+}

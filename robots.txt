@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://agarciam.github.io/sitemap.xml

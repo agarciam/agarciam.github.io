@@ -1,0 +1,20 @@
+{
+  "pagination": "passed: 101 repositories across two pages; incomplete discovery rejected",
+  "repository_coverage": "7/7; no duplicate repositories",
+  "fork_exclusion": "passed: no fork cards or website checks; overrides cannot include forks",
+  "manual_exclusions": "passed: excluded repositories have no cards or website checks",
+  "source_data_section": "passed: data-only repository classified once; code projects retain research categories",
+  "documents": "6; filenames and encoding valid",
+  "original_documents_and_images": "unchanged against HEAD",
+  "internal_links": "passed",
+  "sitemap_xml": "passed",
+  "api_failure_preserves_index": "passed",
+  "browser": "PASS: desktop two columns; mobile one column, no overflow; matching and empty search",
+  "html_check": "Python HTMLParser and Chrome DOM parsing; not a W3C conformance certification",
+  "w3c_html_validation": {
+    "version": "26.12.5",
+    "messages": [],
+    "language": "en"
+  },
+  "missing_document_dependencies": {}
+}
