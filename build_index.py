@@ -184,7 +184,7 @@ def esc(value):
 def render(cards, overrides):
     identity = overrides['identity']
     links = ' '.join(f'<a href="{esc(url)}">{esc(label)}</a>' for label, url in identity['links'].items())
-    schema = json.dumps({'@context': 'https://schema.org', '@type': 'Person', 'name': 'Andrés García-Medina', 'url': BASE, 'sameAs': list(identity['links'].values()), 'jobTitle': 'Researcher', 'knowsAbout': ['Scientific Computing', 'Quantitative Finance', 'Applied Data Science']}, ensure_ascii=False)
+    schema = json.dumps({'@context': 'https://schema.org', '@type': 'Person', 'name': identity['name'], 'url': BASE, 'sameAs': [url for label, url in identity['links'].items() if label not in ('Email', 'DataBoost Analytics')], 'jobTitle': identity['roles'].split(' · '), 'knowsAbout': identity['research_interests']}, ensure_ascii=False)
     sections = []
     paths = ['M3 17l5-6 4 3 7-10M3 3v18h18', 'M8 3h8v5l5 10a2 2 0 0 1-2 3H5a2 2 0 0 1-2-3L8 8zM6 15h12', 'M4 6h16M4 12h16M4 18h16M8 3v18M16 3v18', 'M9 3h6v5l5 4-5 4v5H9v-5l-5-4 5-4z', 'M2 7l10-4 10 4-10 4zM6 10v7q6 5 12 0v-7M22 7v10', 'M4 5c0-4 16-4 16 0s-16 4-16 0v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0', 'M3 5h7l2 3h9v12H3z']
     visible_categories = [(i, cat) for i, cat in enumerate(CATEGORIES) if any(c['category'] == cat for c in cards)]
@@ -218,7 +218,7 @@ def render(cards, overrides):
 <title>Andrés García-Medina | Research, Scientific Software & Teaching</title>
 <meta name="description" content="Academic portfolio of Andrés García-Medina: scientific computing, quantitative finance, econophysics, research software and educational resources.">
 <link rel="canonical" href="{BASE}"><meta property="og:type" content="website"><meta property="og:title" content="Andrés García-Medina — Research, Software & Teaching"><meta property="og:url" content="{BASE}"><meta property="og:description" content="Scientific Computing, Quantitative Finance and Applied Data Science."><script type="application/ld+json">{schema}</script><link rel="stylesheet" href="portfolio.css"><script defer src="portfolio.js"></script></head>
-<body><a class="skip" href="#projects">Skip to projects</a><header><div class="wrap"><h1>Andrés García-Medina</h1><p>PhD in Physics · Research · Software · Teaching</p><p>Scientific Computing, Quantitative Finance and Applied Data Science.</p><div class="identity">{links}</div></div></header>
+<body><a class="skip" href="#projects">Skip to projects</a><header><div class="wrap"><h1>{esc(identity["name"])}</h1><p>PhD in Physics · {esc(identity["roles"])}</p><p>{esc("; ".join(identity["research_interests"]))}.</p><div class="identity">{links}</div></div></header>
 <nav aria-label="Research areas"><div class="wrap">{''.join(f'<a href="#area-{i}">{esc(cat)}</a>' for i, cat in visible_categories)}</div></nav>
 <main id="projects" class="wrap"><label for="search">Search projects and resources</label><input id="search" type="search" placeholder="Search by title, topic or repository…" autocomplete="off"><p id="result-count" role="status">{len(cards)} projects and resources</p>{''.join(sections)}<p id="empty" hidden>No matching projects. Try another search term.</p></main><footer class="wrap"><p>Original public repository catalog · Original resources retain their published language.</p><a href="discovery_report.json">Discovery and validation report</a></footer></body></html>'''
 

@@ -4,13 +4,32 @@
       "GitHub": "https://github.com/agarciam",
       "LinkedIn": "https://www.linkedin.com/in/andres-garcia-medina-226a8471/",
       "Academic website": "https://sites.google.com/view/andresgm/home",
-      "ORCID": "https://orcid.org/0000-0002-2198-880X"
+      "ORCID": "https://orcid.org/0000-0002-2198-880X",
+      "Google Scholar": "https://scholar.google.com/citations?user=BJ2rGcUAAAAJ",
+      "ResearchGate": "https://www.researchgate.net/profile/Andres_Garcia_Medina",
+      "Email": "mailto:andgarm.n@gmail.com",
+      "DataBoost Analytics": "https://www.databoostanalytics.com/"
     },
     "evidence": {
       "ORCID": "https://api.crossref.org/works/10.1007/s10614-023-10373-8",
       "LinkedIn": "https://sites.google.com/view/andresgm/home",
-      "Academic website": "https://api.github.com/users/agarciam"
-    }
+      "Academic website": "https://api.github.com/users/agarciam",
+      "roles": "https://sites.google.com/view/andresgm/home",
+      "research_interests": "https://sites.google.com/view/andresgm/home",
+      "Google Scholar": "https://sites.google.com/view/andresgm/home",
+      "ResearchGate": "https://sites.google.com/view/andresgm/home",
+      "Email": "https://sites.google.com/view/andresgm/home",
+      "DataBoost Analytics": "https://sites.google.com/view/andresgm/home"
+    },
+    "name": "Andrés García-Medina",
+    "roles": "Professor · Researcher · Consultant",
+    "research_interests": [
+      "Econophysics and financial statistics",
+      "High-dimensional statistics",
+      "Statistical learning and time series",
+      "Computational statistics and complex systems",
+      "Portfolios and risk management"
+    ]
   },
   "repositories": {
     "coursegrid-studio": {

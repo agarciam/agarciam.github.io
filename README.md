@@ -32,7 +32,7 @@ Python Analytics for Business Intelligence is classified under **Teaching & Educ
 
 Register an independent project website using the repository's `website` override; setting the public repository homepage also enables discovery. The faculty training course is explicitly registered. No changes to other project sites are necessary.
 
-Identity links are curated under `identity.links`; verification sources appear under `identity.evidence`. Add publication identifiers only after checking source documentation or publisher metadata.
+The header and Person structured data share the name, roles and research interests in `identity`; profile and contact links are curated under `identity.links`. Keep personal information in this single header rather than repeating it in a biography or project cards. Roles, interests and additional links were consolidated from https://sites.google.com/view/andresgm/home; verification sources appear under `identity.evidence`. Email and the business website are excluded from Person `sameAs`. Add publication identifiers only after checking source documentation or publisher metadata.
 
 ## Test locally
 
