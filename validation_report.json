@@ -1,6 +1,6 @@
 {
   "pagination": "passed: 101 repositories across two pages; incomplete discovery rejected",
-  "repository_coverage": "7/7; no duplicate repositories",
+  "repository_coverage": "6/6; no duplicate repositories",
   "fork_exclusion": "passed: no fork cards or website checks; overrides cannot include forks",
   "manual_exclusions": "passed: excluded repositories have no cards or website checks",
   "source_data_section": "passed: data-only repository classified once; code projects retain research categories",

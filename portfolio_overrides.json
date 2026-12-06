@@ -98,7 +98,7 @@
     "Python_Analytics_for_Business_Intelligence.html": {
       "title": "Python Analytics for Business Intelligence",
       "description": "Educational resource on Python analytics for business intelligence.",
-      "category": "Financial Markets & Business Analytics"
+      "category": "Teaching & Educational Resources"
     },
     "Yakovenko2000.html": {
       "title": "Yakovenko (2000): Wealth Distribution",
@@ -109,6 +109,7 @@
   "exclude_html": [],
   "exclude_repositories": [
     "gettingStartedTensorflow",
-    "agarciam"
+    "agarciam",
+    "agarciam.github.io"
   ]
 }
